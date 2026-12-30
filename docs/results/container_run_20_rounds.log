@@ -1,0 +1,233 @@
+﻿[coordinator_node-15] [INFO] [1798565295.917552445] [coordinator]: coordinator started: 20 rounds over ['CIRCLE', 'SQUARE', 'TRIANGLE', 'STAR', 'ZIGZAG']
+[coordinator_node-15] [INFO] [1798565295.940757282] [coordinator]: waiting for drawer, UR5 mover and recognizer ...
+[coordinator_node-15] [INFO] [1798565300.982327336] [coordinator]: waiting for drawer, UR5 mover and recognizer ...
+[pattern_drawer_node-16] [INFO] [1798565301.299554226] [panda.pattern_drawer]: table added to the planning scene (top surface 0.010 m below the drawing plane)
+[pattern_drawer_node-16] [INFO] [1798565301.383004956] [panda.pattern_drawer]: pattern_drawer ready, listening on /pattern_request (trace world 'dual_arm_world')
+[pattern_drawer_node-16] [INFO] [1798565304.429396885] [panda.pattern_drawer]: round 1: drawing CIRCLE size=0.100 centre=(-0.029, -0.032) rotation=267 deg
+[coordinator_node-15] [INFO] [1798565304.429508609] [coordinator]: Round 1/20: request CIRCLE size=0.100 m centre=(-0.029, -0.032) m rotation=267 deg
+[pattern_drawer_node-16] [INFO] [1798565304.466670649] [panda.pattern_drawer]: planning success: 35 trajectory points, 3.34 s
+[pattern_drawer_node-16] [INFO] [1798565307.967426070] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (42 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565315.047784637] [panda.pattern_drawer]: trace 'trace_1' spawned with 41 discs
+[pattern_drawer_node-16] [INFO] [1798565318.625967570] [panda.pattern_drawer]: round 1: CIRCLE drawn in 14.2 s (41 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565318.626915280] [coordinator]: Round 1: drawing finished (41 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565323.489733376] [pattern_recognizer]: round 1: votes={'CIRCLE': 3} -> CIRCLE (conf 1.00), contour area=9260 px, circularity=0.99, solidity=0.98, vertices=8
+[coordinator_node-15] [INFO] [1798565323.493357810] [coordinator]: Round 1: requested=CIRCLE detected=CIRCLE conf=1.00 center=(-0.03, -0.03) m -> MATCH (centre error 0.7 mm)
+[pattern_drawer_node-16] [INFO] [1798565327.207096116] [panda.pattern_drawer]: round 2: drawing ZIGZAG size=0.124 centre=(0.007, -0.037) rotation=34 deg
+[coordinator_node-15] [INFO] [1798565327.207292020] [coordinator]: Round 2/20: request ZIGZAG size=0.124 m centre=(0.007, -0.037) m rotation=34 deg
+[pattern_drawer_node-16] [INFO] [1798565327.207875163] [panda.pattern_drawer]: removed previous trace 'trace_1'
+[pattern_drawer_node-16] [INFO] [1798565327.253003263] [panda.pattern_drawer]: planning success: 38 trajectory points, 3.65 s
+[pattern_drawer_node-16] [INFO] [1798565331.034201285] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (37 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565338.110666852] [panda.pattern_drawer]: trace 'trace_2' spawned with 36 discs
+[pattern_drawer_node-16] [INFO] [1798565342.390093152] [panda.pattern_drawer]: round 2: ZIGZAG drawn in 15.2 s (36 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565342.391295964] [coordinator]: Round 2: drawing finished (36 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565347.356443610] [pattern_recognizer]: round 2: votes={'ZIGZAG': 3} -> ZIGZAG (conf 1.00), contour area=2290 px, circularity=0.11, solidity=0.40, vertices=4
+[coordinator_node-15] [INFO] [1798565347.358810863] [coordinator]: Round 2: requested=ZIGZAG detected=ZIGZAG conf=1.00 center=(0.01, -0.04) m -> MATCH (centre error 5.0 mm)
+[pattern_drawer_node-16] [INFO] [1798565351.693021383] [panda.pattern_drawer]: round 3: drawing TRIANGLE size=0.099 centre=(0.008, 0.005) rotation=258 deg
+[coordinator_node-15] [INFO] [1798565351.693218123] [coordinator]: Round 3/20: request TRIANGLE size=0.099 m centre=(0.008, 0.005) m rotation=258 deg
+[pattern_drawer_node-16] [INFO] [1798565351.693745678] [panda.pattern_drawer]: removed previous trace 'trace_2'
+[pattern_drawer_node-16] [INFO] [1798565351.745120991] [panda.pattern_drawer]: planning success: 48 trajectory points, 4.63 s
+[pattern_drawer_node-16] [INFO] [1798565356.577375134] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (39 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565362.802134384] [panda.pattern_drawer]: trace 'trace_3' spawned with 38 discs
+[pattern_drawer_node-16] [INFO] [1798565367.623835410] [panda.pattern_drawer]: round 3: TRIANGLE drawn in 15.9 s (38 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565367.625030081] [coordinator]: Round 3: drawing finished (38 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565372.515537692] [pattern_recognizer]: round 3: votes={'TRIANGLE': 3} -> TRIANGLE (conf 1.00), contour area=5530 px, circularity=0.67, solidity=0.96, vertices=3
+[coordinator_node-15] [INFO] [1798565372.517446269] [coordinator]: Round 3: requested=TRIANGLE detected=TRIANGLE conf=1.00 center=(0.01, 0.01) m -> MATCH (centre error 0.7 mm)
+[pattern_drawer_node-16] [INFO] [1798565376.268740877] [panda.pattern_drawer]: round 4: drawing SQUARE size=0.136 centre=(-0.006, -0.004) rotation=100 deg
+[coordinator_node-15] [INFO] [1798565376.269087635] [coordinator]: Round 4/20: request SQUARE size=0.136 m centre=(-0.006, -0.004) m rotation=100 deg
+[pattern_drawer_node-16] [INFO] [1798565376.269607780] [panda.pattern_drawer]: removed previous trace 'trace_3'
+[pattern_drawer_node-16] [INFO] [1798565376.319925479] [panda.pattern_drawer]: planning success: 49 trajectory points, 4.70 s
+[pattern_drawer_node-16] [INFO] [1798565381.198472088] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (71 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565389.522929135] [panda.pattern_drawer]: trace 'trace_4' spawned with 70 discs
+[pattern_drawer_node-16] [INFO] [1798565394.564333934] [panda.pattern_drawer]: round 4: SQUARE drawn in 18.3 s (70 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565394.565083511] [coordinator]: Round 4: drawing finished (70 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565399.669538293] [pattern_recognizer]: round 4: votes={'SQUARE': 3} -> SQUARE (conf 1.00), contour area=21228 px, circularity=0.80, solidity=0.98, vertices=4
+[coordinator_node-15] [INFO] [1798565399.671306432] [coordinator]: Round 4: requested=SQUARE detected=SQUARE conf=1.00 center=(-0.01, -0.00) m -> MATCH (centre error 0.7 mm)
+[pattern_drawer_node-16] [INFO] [1798565403.685462275] [panda.pattern_drawer]: round 5: drawing STAR size=0.150 centre=(0.021, -0.027) rotation=152 deg
+[coordinator_node-15] [INFO] [1798565403.686467456] [coordinator]: Round 5/20: request STAR size=0.150 m centre=(0.021, -0.027) m rotation=152 deg
+[pattern_drawer_node-16] [INFO] [1798565403.686509493] [panda.pattern_drawer]: removed previous trace 'trace_4'
+[pattern_drawer_node-16] [INFO] [1798565403.756640004] [panda.pattern_drawer]: planning success: 67 trajectory points, 6.58 s
+[pattern_drawer_node-16] [INFO] [1798565410.783117168] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (70 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565422.659627729] [panda.pattern_drawer]: trace 'trace_5' spawned with 69 discs
+[pattern_drawer_node-16] [INFO] [1798565430.073364839] [panda.pattern_drawer]: round 5: STAR drawn in 26.4 s (69 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565430.074534516] [coordinator]: Round 5: drawing finished (69 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565435.337780318] [pattern_recognizer]: round 5: votes={'STAR': 3} -> STAR (conf 1.00), contour area=8661 px, circularity=0.35, solidity=0.58, vertices=5
+[coordinator_node-15] [INFO] [1798565435.339949566] [coordinator]: Round 5: requested=STAR detected=STAR conf=1.00 center=(0.02, -0.03) m -> MATCH (centre error 0.6 mm)
+[pattern_drawer_node-16] [INFO] [1798565439.192872778] [panda.pattern_drawer]: round 6: drawing TRIANGLE size=0.088 centre=(-0.010, -0.011) rotation=124 deg
+[coordinator_node-15] [INFO] [1798565439.193071067] [coordinator]: Round 6/20: request TRIANGLE size=0.088 m centre=(-0.010, -0.011) m rotation=124 deg
+[pattern_drawer_node-16] [INFO] [1798565439.193521948] [panda.pattern_drawer]: removed previous trace 'trace_5'
+[pattern_drawer_node-16] [INFO] [1798565439.251951046] [panda.pattern_drawer]: planning success: 44 trajectory points, 4.22 s
+[pattern_drawer_node-16] [INFO] [1798565443.787632922] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (36 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565450.209865628] [panda.pattern_drawer]: trace 'trace_6' spawned with 35 discs
+[pattern_drawer_node-16] [INFO] [1798565454.633290822] [panda.pattern_drawer]: round 6: TRIANGLE drawn in 15.4 s (35 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565454.634767344] [coordinator]: Round 6: drawing finished (35 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565459.564367725] [pattern_recognizer]: round 6: votes={'TRIANGLE': 3} -> TRIANGLE (conf 1.00), contour area=4584 px, circularity=0.67, solidity=0.95, vertices=3
+[coordinator_node-15] [INFO] [1798565459.567059795] [coordinator]: Round 6: requested=TRIANGLE detected=TRIANGLE conf=1.00 center=(-0.01, -0.01) m -> MATCH (centre error 0.7 mm)
+[pattern_drawer_node-16] [INFO] [1798565463.414405576] [panda.pattern_drawer]: round 7: drawing SQUARE size=0.101 centre=(-0.037, -0.003) rotation=45 deg
+[coordinator_node-15] [INFO] [1798565463.414881091] [coordinator]: Round 7/20: request SQUARE size=0.101 m centre=(-0.037, -0.003) m rotation=45 deg
+[pattern_drawer_node-16] [INFO] [1798565463.415226652] [panda.pattern_drawer]: removed previous trace 'trace_6'
+[pattern_drawer_node-16] [INFO] [1798565463.472817851] [panda.pattern_drawer]: planning success: 61 trajectory points, 5.95 s
+[pattern_drawer_node-16] [INFO] [1798565469.625429595] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (53 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565477.386828017] [panda.pattern_drawer]: trace 'trace_7' spawned with 52 discs
+[pattern_drawer_node-16] [INFO] [1798565483.570311628] [panda.pattern_drawer]: round 7: SQUARE drawn in 20.2 s (52 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565483.571473279] [coordinator]: Round 7: drawing finished (52 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565488.487115688] [pattern_recognizer]: round 7: votes={'SQUARE': 3} -> SQUARE (conf 1.00), contour area=12116 px, circularity=0.82, solidity=0.98, vertices=4
+[coordinator_node-15] [INFO] [1798565488.488986545] [coordinator]: Round 7: requested=SQUARE detected=SQUARE conf=1.00 center=(-0.04, -0.00) m -> MATCH (centre error 0.7 mm)
+[pattern_drawer_node-16] [INFO] [1798565492.449838977] [panda.pattern_drawer]: round 8: drawing CIRCLE size=0.154 centre=(-0.034, -0.017) rotation=226 deg
+[coordinator_node-15] [INFO] [1798565492.450085447] [coordinator]: Round 8/20: request CIRCLE size=0.154 m centre=(-0.034, -0.017) m rotation=226 deg
+[pattern_drawer_node-16] [INFO] [1798565492.450237584] [panda.pattern_drawer]: removed previous trace 'trace_7'
+[pattern_drawer_node-16] [INFO] [1798565492.505516240] [panda.pattern_drawer]: planning success: 61 trajectory points, 5.95 s
+[pattern_drawer_node-16] [INFO] [1798565498.822112351] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (63 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565512.546807406] [panda.pattern_drawer]: trace 'trace_8' spawned with 62 discs
+[pattern_drawer_node-16] [INFO] [1798565518.733161292] [panda.pattern_drawer]: round 8: CIRCLE drawn in 26.3 s (62 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565518.734396473] [coordinator]: Round 8: drawing finished (62 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565523.747786308] [pattern_recognizer]: round 8: votes={'CIRCLE': 3} -> CIRCLE (conf 1.00), contour area=20950 px, circularity=0.99, solidity=0.99, vertices=8
+[coordinator_node-15] [INFO] [1798565523.750009230] [coordinator]: Round 8: requested=CIRCLE detected=CIRCLE conf=1.00 center=(-0.03, -0.02) m -> MATCH (centre error 0.7 mm)
+[coordinator_node-15] [INFO] [1798565527.519318953] [coordinator]: Round 9/20: request STAR size=0.151 m centre=(-0.011, -0.025) m rotation=25 deg
+[pattern_drawer_node-16] [INFO] [1798565527.519329131] [panda.pattern_drawer]: round 9: drawing STAR size=0.151 centre=(-0.011, -0.025) rotation=25 deg
+[pattern_drawer_node-16] [INFO] [1798565527.520080164] [panda.pattern_drawer]: removed previous trace 'trace_8'
+[pattern_drawer_node-16] [INFO] [1798565527.567221830] [panda.pattern_drawer]: planning success: 43 trajectory points, 4.17 s
+[pattern_drawer_node-16] [INFO] [1798565531.934346935] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (71 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565543.707942741] [panda.pattern_drawer]: trace 'trace_9' spawned with 70 discs
+[pattern_drawer_node-16] [INFO] [1798565548.088028772] [panda.pattern_drawer]: round 9: STAR drawn in 20.6 s (70 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565548.089195695] [coordinator]: Round 9: drawing finished (70 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565552.774765175] [pattern_recognizer]: round 9: votes={'STAR': 3} -> STAR (conf 1.00), contour area=8786 px, circularity=0.35, solidity=0.57, vertices=5
+[coordinator_node-15] [INFO] [1798565552.776356604] [coordinator]: Round 9: requested=STAR detected=STAR conf=1.00 center=(-0.01, -0.02) m -> MATCH (centre error 0.8 mm)
+[pattern_drawer_node-16] [INFO] [1798565557.057049169] [panda.pattern_drawer]: round 10: drawing ZIGZAG size=0.133 centre=(0.022, 0.039) rotation=308 deg
+[coordinator_node-15] [INFO] [1798565557.057240769] [coordinator]: Round 10/20: request ZIGZAG size=0.133 m centre=(0.022, 0.039) m rotation=308 deg
+[pattern_drawer_node-16] [INFO] [1798565557.057614771] [panda.pattern_drawer]: removed previous trace 'trace_9'
+[pattern_drawer_node-16] [INFO] [1798565557.098550339] [panda.pattern_drawer]: planning success: 58 trajectory points, 5.69 s
+[pattern_drawer_node-16] [INFO] [1798565563.031460260] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (40 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565579.502123413] [panda.pattern_drawer]: trace 'trace_10' spawned with 39 discs
+[pattern_drawer_node-16] [INFO] [1798565584.418639114] [panda.pattern_drawer]: round 10: ZIGZAG drawn in 27.4 s (39 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565584.419151298] [coordinator]: Round 10: drawing finished (39 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565589.167309338] [pattern_recognizer]: round 10: votes={'ZIGZAG': 3} -> ZIGZAG (conf 1.00), contour area=2457 px, circularity=0.10, solidity=0.38, vertices=4
+[coordinator_node-15] [INFO] [1798565589.168608694] [coordinator]: Round 10: requested=ZIGZAG detected=ZIGZAG conf=1.00 center=(0.02, 0.04) m -> MATCH (centre error 3.0 mm)
+[pattern_drawer_node-16] [INFO] [1798565592.921951905] [panda.pattern_drawer]: round 11: drawing CIRCLE size=0.131 centre=(-0.011, -0.010) rotation=75 deg
+[coordinator_node-15] [INFO] [1798565592.922169596] [coordinator]: Round 11/20: request CIRCLE size=0.131 m centre=(-0.011, -0.010) m rotation=75 deg
+[pattern_drawer_node-16] [INFO] [1798565592.922307116] [panda.pattern_drawer]: removed previous trace 'trace_10'
+[pattern_drawer_node-16] [INFO] [1798565592.948950634] [panda.pattern_drawer]: planning success: 58 trajectory points, 5.65 s
+[pattern_drawer_node-16] [INFO] [1798565599.181460520] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (54 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565613.747696106] [panda.pattern_drawer]: trace 'trace_11' spawned with 53 discs
+[pattern_drawer_node-16] [INFO] [1798565616.835013055] [panda.pattern_drawer]: round 11: CIRCLE drawn in 23.9 s (53 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565616.835637741] [coordinator]: Round 11: drawing finished (53 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565621.341581698] [pattern_recognizer]: round 11: votes={'CIRCLE': 3} -> CIRCLE (conf 1.00), contour area=15446 px, circularity=0.99, solidity=0.98, vertices=8
+[coordinator_node-15] [INFO] [1798565621.342856962] [coordinator]: Round 11: requested=CIRCLE detected=CIRCLE conf=1.00 center=(-0.01, -0.01) m -> MATCH (centre error 0.7 mm)
+[pattern_drawer_node-16] [INFO] [1798565624.982270706] [panda.pattern_drawer]: round 12: drawing STAR size=0.101 centre=(0.035, 0.012) rotation=219 deg
+[coordinator_node-15] [INFO] [1798565624.982473491] [coordinator]: Round 12/20: request STAR size=0.101 m centre=(0.035, 0.012) m rotation=219 deg
+[pattern_drawer_node-16] [INFO] [1798565624.982663357] [panda.pattern_drawer]: removed previous trace 'trace_11'
+[pattern_drawer_node-16] [INFO] [1798565625.032535296] [panda.pattern_drawer]: planning success: 72 trajectory points, 7.07 s
+[pattern_drawer_node-16] [INFO] [1798565632.217051887] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (49 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565641.932706308] [panda.pattern_drawer]: trace 'trace_12' spawned with 48 discs
+[pattern_drawer_node-16] [INFO] [1798565649.102652316] [panda.pattern_drawer]: round 12: STAR drawn in 24.1 s (48 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565649.103248839] [coordinator]: Round 12: drawing finished (48 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565654.355342411] [pattern_recognizer]: round 12: votes={'STAR': 3} -> STAR (conf 1.00), contour area=4464 px, circularity=0.39, solidity=0.62, vertices=5
+[coordinator_node-15] [INFO] [1798565654.356646952] [coordinator]: Round 12: requested=STAR detected=STAR conf=1.00 center=(0.04, 0.01) m -> MATCH (centre error 0.5 mm)
+[pattern_drawer_node-16] [INFO] [1798565658.160942251] [panda.pattern_drawer]: round 13: drawing SQUARE size=0.094 centre=(0.018, -0.027) rotation=137 deg
+[coordinator_node-15] [INFO] [1798565658.161112558] [coordinator]: Round 13/20: request SQUARE size=0.094 m centre=(0.018, -0.027) m rotation=137 deg
+[pattern_drawer_node-16] [INFO] [1798565658.161742615] [panda.pattern_drawer]: removed previous trace 'trace_12'
+[pattern_drawer_node-16] [INFO] [1798565658.201382452] [panda.pattern_drawer]: planning success: 36 trajectory points, 3.45 s
+[pattern_drawer_node-16] [INFO] [1798565661.873185391] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (49 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565669.278603373] [panda.pattern_drawer]: trace 'trace_13' spawned with 48 discs
+[pattern_drawer_node-16] [INFO] [1798565672.830337832] [panda.pattern_drawer]: round 13: SQUARE drawn in 14.7 s (48 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565672.831240843] [coordinator]: Round 13: drawing finished (48 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565677.816579072] [pattern_recognizer]: round 13: votes={'SQUARE': 3} -> SQUARE (conf 1.00), contour area=10514 px, circularity=0.82, solidity=0.97, vertices=4
+[coordinator_node-15] [INFO] [1798565677.817714445] [coordinator]: Round 13: requested=SQUARE detected=SQUARE conf=1.00 center=(0.02, -0.03) m -> MATCH (centre error 0.6 mm)
+[pattern_drawer_node-16] [INFO] [1798565681.427480524] [panda.pattern_drawer]: round 14: drawing TRIANGLE size=0.159 centre=(0.011, 0.005) rotation=246 deg
+[coordinator_node-15] [INFO] [1798565681.427655985] [coordinator]: Round 14/20: request TRIANGLE size=0.159 m centre=(0.011, 0.005) m rotation=246 deg
+[pattern_drawer_node-16] [INFO] [1798565681.427924608] [panda.pattern_drawer]: removed previous trace 'trace_13'
+[pattern_drawer_node-16] [INFO] [1798565681.469428626] [panda.pattern_drawer]: planning success: 63 trajectory points, 6.12 s
+[pattern_drawer_node-16] [INFO] [1798565687.664059959] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (62 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565694.870050102] [panda.pattern_drawer]: trace 'trace_14' spawned with 61 discs
+[pattern_drawer_node-16] [INFO] [1798565701.140623334] [panda.pattern_drawer]: round 14: TRIANGLE drawn in 19.7 s (61 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565701.141384369] [coordinator]: Round 14: drawing finished (61 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565707.236977688] [pattern_recognizer]: round 14: votes={'TRIANGLE': 3} -> TRIANGLE (conf 1.00), contour area=13184 px, circularity=0.64, solidity=0.97, vertices=3
+[coordinator_node-15] [INFO] [1798565707.238394210] [coordinator]: Round 14: requested=TRIANGLE detected=TRIANGLE conf=1.00 center=(0.01, 0.01) m -> MATCH (centre error 0.8 mm)
+[pattern_drawer_node-16] [INFO] [1798565710.887097396] [panda.pattern_drawer]: round 15: drawing ZIGZAG size=0.147 centre=(0.022, -0.022) rotation=12 deg
+[coordinator_node-15] [INFO] [1798565710.887139845] [coordinator]: Round 15/20: request ZIGZAG size=0.147 m centre=(0.022, -0.022) m rotation=12 deg
+[pattern_drawer_node-16] [INFO] [1798565710.887741786] [panda.pattern_drawer]: removed previous trace 'trace_14'
+[pattern_drawer_node-16] [INFO] [1798565710.933903329] [panda.pattern_drawer]: planning success: 31 trajectory points, 2.95 s
+[pattern_drawer_node-16] [INFO] [1798565714.021587549] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (44 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565721.631469147] [panda.pattern_drawer]: trace 'trace_15' spawned with 43 discs
+[pattern_drawer_node-16] [INFO] [1798565725.490375799] [panda.pattern_drawer]: round 15: ZIGZAG drawn in 14.6 s (43 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565725.491084781] [coordinator]: Round 15: drawing finished (43 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565730.184179493] [pattern_recognizer]: round 15: votes={'ZIGZAG': 3} -> ZIGZAG (conf 1.00), contour area=2686 px, circularity=0.09, solidity=0.35, vertices=4
+[coordinator_node-15] [INFO] [1798565730.185461880] [coordinator]: Round 15: requested=ZIGZAG detected=ZIGZAG conf=1.00 center=(0.02, -0.03) m -> MATCH (centre error 12.9 mm)
+[pattern_drawer_node-16] [INFO] [1798565733.956105368] [panda.pattern_drawer]: round 16: drawing TRIANGLE size=0.097 centre=(0.035, 0.030) rotation=113 deg
+[coordinator_node-15] [INFO] [1798565733.956333289] [coordinator]: Round 16/20: request TRIANGLE size=0.097 m centre=(0.035, 0.030) m rotation=113 deg
+[pattern_drawer_node-16] [INFO] [1798565733.956835706] [panda.pattern_drawer]: removed previous trace 'trace_15'
+[pattern_drawer_node-16] [INFO] [1798565733.999106443] [panda.pattern_drawer]: planning success: 35 trajectory points, 3.35 s
+[pattern_drawer_node-16] [INFO] [1798565737.475419292] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (39 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565743.681951482] [panda.pattern_drawer]: trace 'trace_16' spawned with 38 discs
+[pattern_drawer_node-16] [INFO] [1798565747.188491345] [panda.pattern_drawer]: round 16: TRIANGLE drawn in 13.2 s (38 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565747.189529391] [coordinator]: Round 16: drawing finished (38 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565751.808339101] [pattern_recognizer]: round 16: votes={'TRIANGLE': 3} -> TRIANGLE (conf 1.00), contour area=5418 px, circularity=0.67, solidity=0.97, vertices=3
+[coordinator_node-15] [INFO] [1798565751.810184709] [coordinator]: Round 16: requested=TRIANGLE detected=TRIANGLE conf=1.00 center=(0.04, 0.03) m -> MATCH (centre error 0.7 mm)
+[pattern_drawer_node-16] [INFO] [1798565755.491256603] [panda.pattern_drawer]: round 17: drawing STAR size=0.132 centre=(-0.008, 0.033) rotation=165 deg
+[coordinator_node-15] [INFO] [1798565755.491467267] [coordinator]: Round 17/20: request STAR size=0.132 m centre=(-0.008, 0.033) m rotation=165 deg
+[pattern_drawer_node-16] [INFO] [1798565755.491826086] [panda.pattern_drawer]: removed previous trace 'trace_16'
+[pattern_drawer_node-16] [INFO] [1798565755.538523193] [panda.pattern_drawer]: planning success: 49 trajectory points, 4.72 s
+[pattern_drawer_node-16] [INFO] [1798565760.379086821] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (63 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565771.799957424] [panda.pattern_drawer]: trace 'trace_17' spawned with 62 discs
+[pattern_drawer_node-16] [INFO] [1798565776.574839542] [panda.pattern_drawer]: round 17: STAR drawn in 21.1 s (62 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565776.575559783] [coordinator]: Round 17: drawing finished (62 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565782.067336617] [pattern_recognizer]: round 17: votes={'STAR': 3} -> STAR (conf 1.00), contour area=7074 px, circularity=0.35, solidity=0.57, vertices=5
+[coordinator_node-15] [INFO] [1798565782.068882523] [coordinator]: Round 17: requested=STAR detected=STAR conf=1.00 center=(-0.01, 0.03) m -> MATCH (centre error 0.7 mm)
+[pattern_drawer_node-16] [INFO] [1798565882.649288330] [panda.pattern_drawer]: round 18: drawing SQUARE size=0.101 centre=(-0.020, 0.005) rotation=95 deg
+[coordinator_node-15] [INFO] [1798565882.649464529] [coordinator]: Round 18/20: request SQUARE size=0.101 m centre=(-0.020, 0.005) m rotation=95 deg
+[pattern_drawer_node-16] [INFO] [1798565882.649677855] [panda.pattern_drawer]: removed previous trace 'trace_17'
+[pattern_drawer_node-16] [INFO] [1798565882.689064644] [panda.pattern_drawer]: planning success: 64 trajectory points, 6.23 s
+[pattern_drawer_node-16] [INFO] [1798565889.022500737] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (53 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565896.583476458] [panda.pattern_drawer]: trace 'trace_18' spawned with 52 discs
+[pattern_drawer_node-16] [INFO] [1798565902.955197745] [panda.pattern_drawer]: round 18: SQUARE drawn in 20.3 s (52 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565902.955757667] [coordinator]: Round 18: drawing finished (52 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565907.452117356] [pattern_recognizer]: round 18: votes={'SQUARE': 3} -> SQUARE (conf 1.00), contour area=12155 px, circularity=0.81, solidity=0.98, vertices=4
+[coordinator_node-15] [INFO] [1798565907.453351071] [coordinator]: Round 18: requested=SQUARE detected=SQUARE conf=1.00 center=(-0.02, 0.01) m -> MATCH (centre error 0.6 mm)
+[pattern_drawer_node-16] [INFO] [1798565911.236921158] [panda.pattern_drawer]: round 19: drawing CIRCLE size=0.127 centre=(0.032, -0.008) rotation=79 deg
+[coordinator_node-15] [INFO] [1798565911.237132002] [coordinator]: Round 19/20: request CIRCLE size=0.127 m centre=(0.032, -0.008) m rotation=79 deg
+[pattern_drawer_node-16] [INFO] [1798565911.237382063] [panda.pattern_drawer]: removed previous trace 'trace_18'
+[pattern_drawer_node-16] [INFO] [1798565911.274448065] [panda.pattern_drawer]: planning success: 37 trajectory points, 3.53 s
+[pattern_drawer_node-16] [INFO] [1798565914.911842674] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (52 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565921.325416199] [panda.pattern_drawer]: trace 'trace_19' spawned with 51 discs
+[pattern_drawer_node-16] [INFO] [1798565924.964877629] [panda.pattern_drawer]: round 19: CIRCLE drawn in 13.7 s (51 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565924.965523886] [coordinator]: Round 19: drawing finished (51 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565929.525621271] [pattern_recognizer]: round 19: votes={'CIRCLE': 3} -> CIRCLE (conf 1.00), contour area=14552 px, circularity=0.99, solidity=0.98, vertices=8
+[coordinator_node-15] [INFO] [1798565929.526688749] [coordinator]: Round 19: requested=CIRCLE detected=CIRCLE conf=1.00 center=(0.03, -0.01) m -> MATCH (centre error 0.7 mm)
+[pattern_drawer_node-16] [INFO] [1798565933.190885360] [panda.pattern_drawer]: round 20: drawing ZIGZAG size=0.160 centre=(0.001, -0.033) rotation=17 deg
+[coordinator_node-15] [INFO] [1798565933.191142609] [coordinator]: Round 20/20: request ZIGZAG size=0.160 m centre=(0.001, -0.033) m rotation=17 deg
+[pattern_drawer_node-16] [INFO] [1798565933.191267013] [panda.pattern_drawer]: removed previous trace 'trace_19'
+[pattern_drawer_node-16] [INFO] [1798565933.230935574] [panda.pattern_drawer]: planning success: 47 trajectory points, 4.54 s
+[pattern_drawer_node-16] [INFO] [1798565937.856617852] [panda.pattern_drawer]: attempt 1/3: Cartesian path 100.0 % (47 waypoints, eef_step 0.005 m)
+[pattern_drawer_node-16] [INFO] [1798565945.824582368] [panda.pattern_drawer]: trace 'trace_20' spawned with 46 discs
+[pattern_drawer_node-16] [INFO] [1798565949.688584085] [panda.pattern_drawer]: round 20: ZIGZAG drawn in 16.5 s (46 points, path 100 %, trace spawned)
+[coordinator_node-15] [INFO] [1798565949.689282917] [coordinator]: Round 20: drawing finished (46 points, path 100 %, trace spawned), asking the UR5 to observe
+[pattern_recognizer_node-14] [INFO] [1798565954.484640690] [pattern_recognizer]: round 20: votes={'ZIGZAG': 3} -> ZIGZAG (conf 1.00), contour area=2907 px, circularity=0.08, solidity=0.33, vertices=4
+[coordinator_node-15] [INFO] [1798565954.486271691] [coordinator]: Round 20: requested=ZIGZAG detected=ZIGZAG conf=1.00 center=(-0.00, -0.05) m -> MATCH (centre error 14.3 mm)
+[coordinator_node-15] [INFO] [1798565957.147116500] [coordinator]: ========================================================================
+[coordinator_node-15] [INFO] [1798565957.147441638] [coordinator]: Round  Requested  Detected     Confidence Error mm  Outcome
+[coordinator_node-15] [INFO] [1798565957.147697703] [coordinator]: 1      CIRCLE     CIRCLE            100 %       0.7  MATCH
+[coordinator_node-15] [INFO] [1798565957.147940843] [coordinator]: 2      ZIGZAG     ZIGZAG            100 %       5.0  MATCH
+[coordinator_node-15] [INFO] [1798565957.148249141] [coordinator]: 3      TRIANGLE   TRIANGLE          100 %       0.7  MATCH
+[coordinator_node-15] [INFO] [1798565957.148460801] [coordinator]: 4      SQUARE     SQUARE            100 %       0.7  MATCH
+[coordinator_node-15] [INFO] [1798565957.148645183] [coordinator]: 5      STAR       STAR              100 %       0.6  MATCH
+[coordinator_node-15] [INFO] [1798565957.148825497] [coordinator]: 6      TRIANGLE   TRIANGLE          100 %       0.7  MATCH
+[coordinator_node-15] [INFO] [1798565957.149005290] [coordinator]: 7      SQUARE     SQUARE            100 %       0.7  MATCH
+[coordinator_node-15] [INFO] [1798565957.149213473] [coordinator]: 8      CIRCLE     CIRCLE            100 %       0.7  MATCH
+[coordinator_node-15] [INFO] [1798565957.149519314] [coordinator]: 9      STAR       STAR              100 %       0.8  MATCH
+[coordinator_node-15] [INFO] [1798565957.149721256] [coordinator]: 10     ZIGZAG     ZIGZAG            100 %       3.0  MATCH
+[coordinator_node-15] [INFO] [1798565957.149904881] [coordinator]: 11     CIRCLE     CIRCLE            100 %       0.7  MATCH
+[coordinator_node-15] [INFO] [1798565957.150180114] [coordinator]: 12     STAR       STAR              100 %       0.5  MATCH
+[coordinator_node-15] [INFO] [1798565957.150514953] [coordinator]: 13     SQUARE     SQUARE            100 %       0.6  MATCH
+[coordinator_node-15] [INFO] [1798565957.150711425] [coordinator]: 14     TRIANGLE   TRIANGLE          100 %       0.8  MATCH
+[coordinator_node-15] [INFO] [1798565957.150936795] [coordinator]: 15     ZIGZAG     ZIGZAG            100 %      12.9  MATCH
+[coordinator_node-15] [INFO] [1798565957.151156546] [coordinator]: 16     TRIANGLE   TRIANGLE          100 %       0.7  MATCH
+[coordinator_node-15] [INFO] [1798565957.151341106] [coordinator]: 17     STAR       STAR              100 %       0.7  MATCH
+[coordinator_node-15] [INFO] [1798565957.151519757] [coordinator]: 18     SQUARE     SQUARE            100 %       0.6  MATCH
+[coordinator_node-15] [INFO] [1798565957.151735443] [coordinator]: 19     CIRCLE     CIRCLE            100 %       0.7  MATCH
+[coordinator_node-15] [INFO] [1798565957.151917071] [coordinator]: 20     ZIGZAG     ZIGZAG            100 %      14.3  MATCH
+[coordinator_node-15] [INFO] [1798565957.152244114] [coordinator]: SUMMARY: 20/20 rounds matched (100.0 % accuracy), mean centre error 2.3 mm, failed rounds 0
+[coordinator_node-15] [INFO] [1798565957.152676427] [coordinator]:   CIRCLE    -> {'CIRCLE': 4}
+[coordinator_node-15] [INFO] [1798565957.152936636] [coordinator]:   SQUARE    -> {'SQUARE': 4}
+[coordinator_node-15] [INFO] [1798565957.153206472] [coordinator]:   STAR      -> {'STAR': 4}
+[coordinator_node-15] [INFO] [1798565957.153483606] [coordinator]:   TRIANGLE  -> {'TRIANGLE': 4}
+[coordinator_node-15] [INFO] [1798565957.153732631] [coordinator]:   ZIGZAG    -> {'ZIGZAG': 4}
+[coordinator_node-15] [INFO] [1798565957.153971075] [coordinator]: ========================================================================

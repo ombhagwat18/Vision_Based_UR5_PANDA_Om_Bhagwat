@@ -1,0 +1,6 @@
+# Reference coordinates only. The launch file sets the base and table positions.
+cell:
+  table_frame_in_world: [0.40, 0.00, 0.40]   # centre of the drawing area, on the table surface
+  panda_base_in_world:  [0.00, -0.35, 0.40]
+  ur5_base_in_world:    [0.00,  0.35, 0.40]
+  ur5_observation_height_above_table: 0.55

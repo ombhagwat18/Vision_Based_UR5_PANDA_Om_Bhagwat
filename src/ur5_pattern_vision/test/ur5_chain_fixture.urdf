@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!-- Kinematics-only copy of the expanded dual_arm_description/urdf/ur5.urdf.xacro (ur_description 2.16, UR5 default
+     kinematics), used by test_ur5_kinematics.py. Regenerate with:  xacro ur5.urdf.xacro  and keep only joints/links. -->
+<robot name="ur5">
+  <link name="world"/>
+  <link name="ur5_base_link"/>
+  <link name="ur5_base_link_inertia"/>
+  <link name="ur5_shoulder_link"/>
+  <link name="ur5_upper_arm_link"/>
+  <link name="ur5_forearm_link"/>
+  <link name="ur5_wrist_1_link"/>
+  <link name="ur5_wrist_2_link"/>
+  <link name="ur5_wrist_3_link"/>
+  <link name="ur5_flange"/>
+  <link name="ur5_tool0"/>
+  <link name="ur5_camera_link"/>
+  <link name="ur5_camera_optical_frame"/>
+  <joint name="ur5_base_joint" type="fixed">
+    <parent link="world"/><child link="ur5_base_link"/><origin xyz="0.0 0.35 0.4" rpy="0 0 0"/>
+  </joint>
+  <joint name="ur5_base_link-base_link_inertia" type="fixed">
+    <parent link="ur5_base_link"/><child link="ur5_base_link_inertia"/><origin xyz="0 0 0" rpy="0 0 3.141592653589793"/>
+  </joint>
+  <joint name="ur5_shoulder_pan_joint" type="revolute">
+    <parent link="ur5_base_link_inertia"/><child link="ur5_shoulder_link"/>
+    <origin xyz="0 0 0.089159" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-6.283185307179586" upper="6.283185307179586" effort="150" velocity="3.15"/>
+  </joint>
+  <joint name="ur5_shoulder_lift_joint" type="revolute">
+    <parent link="ur5_shoulder_link"/><child link="ur5_upper_arm_link"/>
+    <origin xyz="0 0 0" rpy="1.570796327 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-6.283185307179586" upper="6.283185307179586" effort="150" velocity="3.15"/>
+  </joint>
+  <joint name="ur5_elbow_joint" type="revolute">
+    <parent link="ur5_upper_arm_link"/><child link="ur5_forearm_link"/>
+    <origin xyz="-0.425 0 0" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="150" velocity="3.15"/>
+  </joint>
+  <joint name="ur5_wrist_1_joint" type="revolute">
+    <parent link="ur5_forearm_link"/><child link="ur5_wrist_1_link"/>
+    <origin xyz="-0.39225 0 0.10915" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-6.283185307179586" upper="6.283185307179586" effort="28" velocity="3.2"/>
+  </joint>
+  <joint name="ur5_wrist_2_joint" type="revolute">
+    <parent link="ur5_wrist_1_link"/><child link="ur5_wrist_2_link"/>
+    <origin xyz="0 -0.09465 -1.941303950897609e-11" rpy="1.570796327 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-6.283185307179586" upper="6.283185307179586" effort="28" velocity="3.2"/>
+  </joint>
+  <joint name="ur5_wrist_3_joint" type="revolute">
+    <parent link="ur5_wrist_2_link"/><child link="ur5_wrist_3_link"/>
+    <origin xyz="0 0.0823 -1.688001216681175e-11" rpy="1.570796326589793 3.141592653589793 3.141592653589793"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-6.283185307179586" upper="6.283185307179586" effort="28" velocity="3.2"/>
+  </joint>
+  <joint name="ur5_wrist_3-flange" type="fixed">
+    <parent link="ur5_wrist_3_link"/><child link="ur5_flange"/>
+    <origin xyz="0 0 0" rpy="0 -1.5707963267948966 -1.5707963267948966"/>
+  </joint>
+  <joint name="ur5_flange-tool0" type="fixed">
+    <parent link="ur5_flange"/><child link="ur5_tool0"/>
+    <origin xyz="0 0 0" rpy="1.5707963267948966 0 1.5707963267948966"/>
+  </joint>
+  <joint name="ur5_camera_joint" type="fixed">
+    <parent link="ur5_tool0"/><child link="ur5_camera_link"/>
+    <origin xyz="0 0 0.015" rpy="0 -1.5707963267948966 0"/>
+  </joint>
+  <joint name="ur5_camera_optical_joint" type="fixed">
+    <parent link="ur5_camera_link"/><child link="ur5_camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+  </joint>
+</robot>

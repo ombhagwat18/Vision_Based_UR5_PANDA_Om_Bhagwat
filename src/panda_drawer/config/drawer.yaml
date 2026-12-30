@@ -1,0 +1,25 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+    group_name: panda_arm
+    tip_link: panda_pen_tip
+    base_frame: panda_link0
+    table_frame: table
+    world_frame: world
+    gz_world: dual_arm_world    # <world name> in dual_arm_bringup/worlds/dual_arm_table.world
+    draw_height: 0.012          # pen tip height above the table surface while drawing [m]
+    hover_height: 0.08          # height used for approach and lift-off [m]
+    point_spacing: 0.008        # distance between path points / trace discs [m]
+    eef_step: 0.005             # Cartesian interpolation step for computeCartesianPath [m]
+    min_cartesian_fraction: 0.95
+    attempts: 3
+    velocity_scale: 0.2
+    acceleration_scale: 0.2
+    min_size: 0.05
+    max_size: 0.18
+    max_center_offset: 0.06     # |centre_x|, |centre_y| limit in the table frame [m]
+    trace_enabled: true
+    trace_disc_radius: 0.005
+    table_size: [1.0, 1.2, 0.4]
+    table_center_in_table_frame: [-0.05, 0.0, -0.2]
+    table_clearance: 0.01

@@ -1,0 +1,143 @@
+<?xml version="1.0"?>
+<!-- Panda with a flange-mounted pen. The link inertias use solid-cylinder approximations. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="panda">
+
+  <xacro:arg name="base_x" default="0.0"/>
+  <xacro:arg name="base_y" default="-0.35"/>
+  <xacro:arg name="base_z" default="0.4"/>
+  <xacro:arg name="base_yaw" default="0.0"/>
+
+  <xacro:property name="mesh_dir" value="file://$(find moveit_resources_panda_description)/meshes"/>
+  <xacro:property name="pen_length" value="0.15"/>
+  <xacro:property name="pen_radius" value="0.008"/>
+  <xacro:property name="pen_mass" value="0.05"/>
+
+  <material name="panda_pen_grey"><color rgba="0.15 0.15 0.15 1"/></material>
+
+  <!-- Solid cylinder along z: ixx = iyy = m(3r^2 + h^2)/12, izz = m r^2 / 2 -->
+  <xacro:macro name="cylinder_inertial" params="mass radius length xyz:='0 0 0'">
+    <inertial>
+      <origin xyz="${xyz}" rpy="0 0 0"/>
+      <mass value="${mass}"/>
+      <inertia ixx="${mass*(3*radius*radius + length*length)/12}" ixy="0" ixz="0"
+               iyy="${mass*(3*radius*radius + length*length)/12}" iyz="0"
+               izz="${mass*radius*radius/2}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="panda_link" params="index mass com">
+    <link name="panda_link${index}">
+      <visual>
+        <geometry><mesh filename="${mesh_dir}/visual/link${index}.dae"/></geometry>
+      </visual>
+      <collision>
+        <geometry><mesh filename="${mesh_dir}/collision/link${index}.stl"/></geometry>
+      </collision>
+      <xacro:cylinder_inertial mass="${mass}" radius="0.06" length="0.12" xyz="${com}"/>
+    </link>
+  </xacro:macro>
+
+  <!-- Revolute joint about z. Limits are the official Franka joint ranges. -->
+  <xacro:macro name="panda_joint" params="index parent xyz rpy lower upper effort velocity">
+    <joint name="panda_joint${index}" type="revolute">
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <parent link="${parent}"/>
+      <child link="panda_link${index}"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${lower}" upper="${upper}" effort="${effort}" velocity="${velocity}"/>
+    </joint>
+  </xacro:macro>
+
+  <link name="world"/>
+
+  <!-- Masses and centres of mass: published Panda dynamics, rounded. Inertia: cylinder approximation. -->
+  <xacro:panda_link index="0" mass="0.63" com="-0.041 0.0 0.050"/>
+  <xacro:panda_link index="1" mass="4.97" com="0.004 0.002 -0.048"/>
+  <xacro:panda_link index="2" mass="0.65" com="-0.003 -0.029 0.003"/>
+  <xacro:panda_link index="3" mass="3.23" com="0.028 0.039 -0.067"/>
+  <xacro:panda_link index="4" mass="3.59" com="-0.053 0.104 0.027"/>
+  <xacro:panda_link index="5" mass="1.23" com="-0.012 0.041 -0.038"/>
+  <xacro:panda_link index="6" mass="1.67" com="0.060 -0.014 -0.011"/>
+  <xacro:panda_link index="7" mass="0.74" com="0.011 -0.004 0.062"/>
+  <link name="panda_link8"/>
+
+  <joint name="panda_base_joint" type="fixed">
+    <parent link="world"/>
+    <child link="panda_link0"/>
+    <origin xyz="$(arg base_x) $(arg base_y) $(arg base_z)" rpy="0 0 $(arg base_yaw)"/>
+  </joint>
+  <xacro:panda_joint index="1" parent="panda_link0" xyz="0 0 0.333" rpy="0 0 0"
+                     lower="-2.8973" upper="2.8973" effort="87" velocity="2.175"/>
+  <xacro:panda_joint index="2" parent="panda_link1" xyz="0 0 0" rpy="${-pi/2} 0 0"
+                     lower="-1.7628" upper="1.7628" effort="87" velocity="2.175"/>
+  <xacro:panda_joint index="3" parent="panda_link2" xyz="0 -0.316 0" rpy="${pi/2} 0 0"
+                     lower="-2.8973" upper="2.8973" effort="87" velocity="2.175"/>
+  <xacro:panda_joint index="4" parent="panda_link3" xyz="0.0825 0 0" rpy="${pi/2} 0 0"
+                     lower="-3.0718" upper="-0.0698" effort="87" velocity="2.175"/>
+  <xacro:panda_joint index="5" parent="panda_link4" xyz="-0.0825 0.384 0" rpy="${-pi/2} 0 0"
+                     lower="-2.8973" upper="2.8973" effort="12" velocity="2.61"/>
+  <xacro:panda_joint index="6" parent="panda_link5" xyz="0 0 0" rpy="${pi/2} 0 0"
+                     lower="-0.0175" upper="3.7525" effort="12" velocity="2.61"/>
+  <xacro:panda_joint index="7" parent="panda_link6" xyz="0.088 0 0" rpy="${pi/2} 0 0"
+                     lower="-2.8973" upper="2.8973" effort="12" velocity="2.61"/>
+  <joint name="panda_joint8" type="fixed">
+    <parent link="panda_link7"/>
+    <child link="panda_link8"/>
+    <origin xyz="0 0 0.107" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Pen on the flange (panda_link8), pointing along the flange z axis. panda_pen_tip is the MoveIt TCP. -->
+  <link name="panda_pen">
+    <visual>
+      <origin xyz="0 0 ${pen_length/2}"/>
+      <geometry><cylinder radius="${pen_radius}" length="${pen_length}"/></geometry>
+      <material name="panda_pen_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${pen_length/2}"/>
+      <geometry><cylinder radius="${pen_radius}" length="${pen_length}"/></geometry>
+    </collision>
+    <xacro:cylinder_inertial mass="${pen_mass}" radius="${pen_radius}" length="${pen_length}"
+                             xyz="0 0 ${pen_length/2}"/>
+  </link>
+  <link name="panda_pen_tip"/>
+  <joint name="panda_pen_joint" type="fixed">
+    <parent link="panda_link8"/>
+    <child link="panda_pen"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="panda_pen_tip_joint" type="fixed">
+    <parent link="panda_pen"/>
+    <child link="panda_pen_tip"/>
+    <origin xyz="0 0 ${pen_length}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ros2_control: position-commanded joints that start in the MoveIt "ready" pose. -->
+  <xacro:macro name="position_joint" params="name init">
+    <joint name="${name}">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">${init}</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+  <ros2_control name="panda_system" type="system">
+    <hardware><plugin>ign_ros2_control/IgnitionSystem</plugin></hardware>
+    <xacro:position_joint name="panda_joint1" init="0.0"/>
+    <xacro:position_joint name="panda_joint2" init="-0.785"/>
+    <xacro:position_joint name="panda_joint3" init="0.0"/>
+    <xacro:position_joint name="panda_joint4" init="-2.356"/>
+    <xacro:position_joint name="panda_joint5" init="0.0"/>
+    <xacro:position_joint name="panda_joint6" init="1.571"/>
+    <xacro:position_joint name="panda_joint7" init="0.785"/>
+  </ros2_control>
+
+  <!-- Both robots' controller files are listed on purpose: the two Gazebo plugins share one ROS context,
+       and the plugin loaded last sets the parameter files for every controller node created afterwards. -->
+  <gazebo>
+    <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+      <parameters>$(find dual_arm_description)/config/panda_controllers.yaml</parameters>
+      <parameters>$(find dual_arm_description)/config/ur5_controllers.yaml</parameters>
+      <ros><namespace>/panda</namespace></ros>
+    </plugin>
+  </gazebo>
+</robot>
