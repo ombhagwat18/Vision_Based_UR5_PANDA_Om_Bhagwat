@@ -1,0 +1,17 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+    patterns: [CIRCLE, SQUARE, TRIANGLE, STAR, ZIGZAG]
+    rounds: 20
+    size_min: 0.08              # [m], see panda_drawer README for what "size" means per pattern
+    size_max: 0.16
+    center_jitter: 0.04         # pattern centre within +/- this of the table centre [m]
+    rotation_min_deg: 0.0
+    rotation_max_deg: 360.0
+    seed: 42                    # same seed = same sequence of requests (repeatable demo)
+    start_delay: 3.0
+    draw_timeout: 240.0
+    detect_timeout: 60.0
+    park_timeout: 30.0
+    pause_between_rounds: 1.0
+    position_tolerance: 0.03

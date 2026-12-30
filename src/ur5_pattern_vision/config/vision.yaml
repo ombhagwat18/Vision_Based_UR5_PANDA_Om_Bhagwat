@@ -1,0 +1,22 @@
+# The mover and recogniser share this file and read their own parameters.
+/**:
+  ros__parameters:
+    use_sim_time: true
+    table_frame: table
+    camera_frame: ur5_camera_optical_frame
+    # --- observation_mover_node ---
+    base_frame: ur5_base_link
+    observe_x: 0.0              # observation point in the table frame [m]
+    observe_y: 0.0
+    observe_height: 0.55        # camera height above the table [m]
+    park_joints: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]   # must match the initial values in ur5.urdf.xacro
+    max_joint_speed: 0.6
+    # --- pattern_recognizer_node ---
+    frames_per_observation: 3
+    settle_time: 1.0
+    observation_timeout: 15.0
+    saturation_min: 120
+    value_min: 60
+    min_area_px: 300.0
+    unknown_below: 0.35
+    frustum_depth: 0.55

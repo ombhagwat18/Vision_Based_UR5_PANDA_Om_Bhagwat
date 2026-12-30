@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<!-- UR5 with a wrist camera. The ur5_ prefix separates its frames from the Panda frames. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ur5">
+
+  <xacro:arg name="base_x" default="0.0"/>
+  <xacro:arg name="base_y" default="0.35"/>
+  <xacro:arg name="base_z" default="0.4"/>
+  <xacro:arg name="base_yaw" default="0.0"/>
+
+  <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
+
+  <material name="ur5_camera_blue"><color rgba="0.25 0.45 0.75 1"/></material>
+
+  <link name="world"/>
+
+  <!-- Manufacturer UR5: meshes, inertia, kinematics and limits come from ur_description.
+       generate_ros2_control_tag=false: the macro would otherwise add a second ros2_control block for the real-robot
+       driver (ur_robot_driver/URPositionHardwareInterface), which Gazebo cannot load.
+       sim_ignition=true: mesh paths are written as absolute file:// URIs, so Gazebo finds them without extra paths. -->
+  <xacro:ur_robot
+      name="ur5"
+      tf_prefix="ur5_"
+      parent="world"
+      ur_type="ur5"
+      generate_ros2_control_tag="false"
+      sim_ignition="true"
+      joint_limits_parameters_file="$(find ur_description)/config/ur5/joint_limits.yaml"
+      kinematics_parameters_file="$(find ur_description)/config/ur5/default_kinematics.yaml"
+      physical_parameters_file="$(find ur_description)/config/ur5/physical_parameters.yaml"
+      visual_parameters_file="$(find ur_description)/config/ur5/visual_parameters.yaml">
+    <origin xyz="$(arg base_x) $(arg base_y) $(arg base_z)" rpy="0 0 $(arg base_yaw)"/>
+  </xacro:ur_robot>
+
+  <!-- Wrist camera on tool0. camera_link: x forward (= tool0 +z), the Gazebo camera looks along +x.
+       Optical frame (ROS convention): z forward, x right, y down. -->
+  <link name="ur5_camera_link">
+    <visual>
+      <geometry><box size="0.03 0.08 0.03"/></geometry>
+      <material name="ur5_camera_blue"/>
+    </visual>
+    <collision>
+      <geometry><box size="0.03 0.08 0.03"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.05"/>
+      <!-- Box 0.03 x 0.08 x 0.03: ixx = m(y^2+z^2)/12, iyy = m(x^2+z^2)/12, izz = m(x^2+y^2)/12 -->
+      <inertia ixx="3.04e-5" ixy="0" ixz="0" iyy="7.5e-6" iyz="0" izz="3.04e-5"/>
+    </inertial>
+  </link>
+  <link name="ur5_camera_optical_frame"/>
+  <joint name="ur5_camera_joint" type="fixed">
+    <parent link="ur5_tool0"/>
+    <child link="ur5_camera_link"/>
+    <origin xyz="0 0 0.015" rpy="0 ${-pi/2} 0"/>
+  </joint>
+  <joint name="ur5_camera_optical_joint" type="fixed">
+    <parent link="ur5_camera_link"/>
+    <child link="ur5_camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+
+  <!-- Gazebo Fortress camera sensor. Publishes the Gazebo topics /ur5/camera/image_raw and /ur5/camera/camera_info,
+       which ros_gz_bridge forwards to ROS 2. Needs the Sensors system plugin in the world. -->
+  <gazebo reference="ur5_camera_link">
+    <sensor name="ur5_wrist_camera" type="camera">
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <visualize>false</visualize>
+      <topic>/ur5/camera/image_raw</topic>
+      <ignition_frame_id>ur5_camera_optical_frame</ignition_frame_id>
+      <camera>
+        <horizontal_fov>1.047</horizontal_fov>
+        <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+        <clip><near>0.05</near><far>3.0</far></clip>
+      </camera>
+    </sensor>
+  </gazebo>
+
+  <!-- ros2_control: position-commanded joints that start in the park pose (see observation_mover park_joints). -->
+  <xacro:macro name="position_joint" params="name init">
+    <joint name="${name}">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">${init}</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+  <ros2_control name="ur5_system" type="system">
+    <hardware><plugin>ign_ros2_control/IgnitionSystem</plugin></hardware>
+    <xacro:position_joint name="ur5_shoulder_pan_joint"  init="0.0"/>
+    <xacro:position_joint name="ur5_shoulder_lift_joint" init="-1.5708"/>
+    <xacro:position_joint name="ur5_elbow_joint"         init="1.5708"/>
+    <xacro:position_joint name="ur5_wrist_1_joint"       init="-1.5708"/>
+    <xacro:position_joint name="ur5_wrist_2_joint"       init="-1.5708"/>
+    <xacro:position_joint name="ur5_wrist_3_joint"       init="0.0"/>
+  </ros2_control>
+
+  <!-- Same parameter-file list as the Panda (see panda.urdf.xacro for why both files are listed). -->
+  <gazebo>
+    <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+      <parameters>$(find dual_arm_description)/config/panda_controllers.yaml</parameters>
+      <parameters>$(find dual_arm_description)/config/ur5_controllers.yaml</parameters>
+      <ros><namespace>/ur5</namespace></ros>
+    </plugin>
+  </gazebo>
+</robot>
